@@ -10,16 +10,13 @@ export default function TranslationBlocks({ translationBlocks: initialBlocks }) 
         setBlocks(initialBlocks);
     }, [initialBlocks]);
 
-    function handleSwapBlocks(index1, index2) {
-        setBlocks(prevBlocks => {
-            const newBlocks = [...prevBlocks];
-            [newBlocks[index1], newBlocks[index2]] = [newBlocks[index2], newBlocks[index1]];
-            return newBlocks;
-        });
+    // Swap first and middle if there are 3 blocks
+    if (blocks.length === 3) {
+        [blocks[0], blocks[1]] = [blocks[1], blocks[0]];
     }
 
     function handleRemoveBlock(id) {
-        setBlocks(prevBlocks => prevBlocks.filter(block => block.id !== id));
+        setBlocks(blocks => blocks.filter(block => block.id !== id));
     }
 
     return (
@@ -27,10 +24,7 @@ export default function TranslationBlocks({ translationBlocks: initialBlocks }) 
             {blocks.map((block, index) => (
                 <React.Fragment key={block.id + '1'}>
                     {index !== 0 && (
-                        <button 
-                            className="exchange-button"
-                            onClick={() => handleSwapBlocks(index, index - 1)}
-                        >
+                        <button className="exchange-button">
                             <FaExchangeAlt className="exchange-icon" />
                         </button>
                     )}
