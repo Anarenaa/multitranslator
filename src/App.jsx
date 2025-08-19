@@ -7,8 +7,9 @@ import './App.css'
 
 function App() {
   const [blocks, setBlocks] = useState([
-     { id: 'block-1'
-      }
+    { 
+      id: 'block-1'
+    }
   ]);
 
   const handleAddBlock = () => {
@@ -20,6 +21,10 @@ function App() {
     ])
   }
 
+  const handleBlocksChange = (newBlocks) => {
+    setBlocks(newBlocks);
+  };
+
   return (
     <>
       <div className="app-container">
@@ -29,14 +34,19 @@ function App() {
             <FaExchangeAlt className="vertical-icon"/>
         </button>
 
-        <TranslationBlocks translationBlocks={blocks}/>
+        <TranslationBlocks 
+          translationBlocks={blocks}
+          onBlocksChange={handleBlocksChange}
+        />
 
-        <button 
-          className="add-block-button"
-          onClick={handleAddBlock}
-        >
-          <FaPlus className="add-block-icon"/>
-        </button>
+        { blocks.length < 4 && 
+          <button 
+            className="add-block-button"
+            onClick={handleAddBlock}
+          >
+            <FaPlus className="add-block-icon"/>
+          </button>
+        }
       </div>
     </>
   )

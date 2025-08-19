@@ -1,41 +1,29 @@
-import React, {useState, useEffect } from 'react'
+import React from 'react'
 import { FaExchangeAlt } from 'react-icons/fa'
 import TranslationBlock from './translation-block.jsx'
 import './TranslationBlocks.css'
 
-export default function TranslationBlocks({ translationBlocks: initialBlocks }) {
-    const [blocks, setBlocks] = useState(initialBlocks);
-
-    useEffect(() => {
-        setBlocks(initialBlocks);
-    }, [initialBlocks]);
-
-    // Swap first and middle if there are 3 blocks
-    if (blocks.length === 3) {
-        [blocks[0], blocks[1]] = [blocks[1], blocks[0]];
-    }
-
+export default function TranslationBlocks({ translationBlocks, onBlocksChange }) {
     function handleSwapBlocks(index1, index2) {
-        setBlocks(prevBlocks => {
-            const newBlocks = [...prevBlocks];
-            [newBlocks[index1], newBlocks[index2]] = [newBlocks[index2], newBlocks[index1]];
-            return newBlocks;
-        });
+        const newBlocks = [...translationBlocks];
+        [newBlocks[index1], newBlocks[index2]] = [newBlocks[index2], newBlocks[index1]];
+        onBlocksChange(newBlocks);
     }
 
     function handleRemoveBlock(id) {
-        setBlocks(blocks => blocks.filter(block => block.id !== id));
+        const newBlocks = translationBlocks.filter(block => block.id !== id);
+        onBlocksChange(newBlocks);
     }
 
     return (
         <div className='translation-blocks-container'>
-            {blocks.map((block, index) => (
-                <React.Fragment key={block.id + '1'}>
+            {translationBlocks.map((block, index) => (
+                <React.Fragment key={block.id}>
                     {index !== 0 && (
                         <button 
-                          className="exchange-button"
-                          onClick={() => handleSwapBlocks(index, index - 1)}
-                          >
+                            className="exchange-button"
+                            onClick={() => handleSwapBlocks(index, index - 1)}
+                        >
                             <FaExchangeAlt className="exchange-icon" />
                         </button>
                     )}
