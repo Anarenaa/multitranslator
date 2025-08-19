@@ -1,8 +1,10 @@
 .translation-blocks-container {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-around;
+  row-gap: 40px;
 }
 .translation-blocks-container > .translation-block {
-  flex-basis: 35%;
+  flex-basis: 30%;
   margin: 0 10px;
 }

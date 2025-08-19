@@ -39,7 +39,7 @@ function App() {
           onBlocksChange={handleBlocksChange}
         />
 
-        { blocks.length < 4 && 
+        { blocks.length < 6 && 
           <button 
             className="add-block-button"
             onClick={handleAddBlock}

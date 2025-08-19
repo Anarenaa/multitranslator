@@ -19,7 +19,7 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange })
         <div className='translation-blocks-container'>
             {translationBlocks.map((block, index) => (
                 <React.Fragment key={block.id}>
-                    {index !== 0 && (
+                    {index !== 0 && index !== 3 && (
                         <button 
                             className="exchange-button"
                             onClick={() => handleSwapBlocks(index, index - 1)}
