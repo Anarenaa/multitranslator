@@ -14,7 +14,7 @@ export default function TranslationBlock({
 }) {
     return (
         <div className='translation-block' id={id}>
-            {(id!='block-1' && id!='main-block') && 
+            {(id!='default-block' && id!='main-block') && 
                 <button className='close-button' onClick={() => onRemove && onRemove(id)}><FaTimes className='close-icon'/></button>
             }
             <select 

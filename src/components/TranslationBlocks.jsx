@@ -1,9 +1,25 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { FaExchangeAlt } from 'react-icons/fa'
 import TranslationBlock from './translation-block.jsx'
 import './TranslationBlocks.css'
 
 export default function TranslationBlocks({ translationBlocks, onBlocksChange }) {
+    const hasSwapped = useRef(false);
+
+    useEffect(() => {
+        if (translationBlocks.length === 3 && !hasSwapped.current) {
+            const defaultBlockIndex = translationBlocks.findIndex(b => b.id === 'default-block');
+            if (defaultBlockIndex !== 1) {
+                const newBlocks = [...translationBlocks];
+                [newBlocks[defaultBlockIndex], newBlocks[1]] = [newBlocks[1], newBlocks[defaultBlockIndex]];
+                hasSwapped.current = true;
+                onBlocksChange(newBlocks);
+            }
+        } else if (translationBlocks.length !== 3) {
+            hasSwapped.current = false;
+        }
+    }, [translationBlocks.length]);
+
     function handleSwapBlocks(index1, index2) {
         const newBlocks = [...translationBlocks];
         [newBlocks[index1], newBlocks[index2]] = [newBlocks[index2], newBlocks[index1]];

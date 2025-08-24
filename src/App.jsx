@@ -10,7 +10,7 @@ function App() {
   const [mainLanguage, setMainLanguage] = useState('en');
   const [blocks, setBlocks] = useState([
     { 
-      id: 'block-1',
+      id: 'default-block',
       text: '',
       language: 'en'
     }
