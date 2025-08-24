@@ -8,14 +8,19 @@ export default function TranslationBlock({
     placeHolder, 
     onRemove,
     text,
-    onTextChange 
+    onTextChange,
+    language,
+    onLanguageChange 
 }) {
     return (
         <div className='translation-block' id={id}>
             {(id!='block-1' && id!='main-block') && 
                 <button className='close-button' onClick={() => onRemove && onRemove(id)}><FaTimes className='close-icon'/></button>
             }
-            <select name="">
+            <select 
+                value={language || 'en'} 
+                onChange={(e) => onLanguageChange && onLanguageChange(e.target.value)}
+            >
                 <option value="en">English</option>
                 <option value="es">Spanish</option>
                 <option value="fr">French</option>

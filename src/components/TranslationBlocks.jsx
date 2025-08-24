@@ -15,6 +15,20 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange })
         onBlocksChange(newBlocks);
     }
 
+    const handleTextChange = (id, newText) => {
+        const newBlocks = translationBlocks.map(block => 
+            block.id === id ? { ...block, text: newText } : block
+        );
+        onBlocksChange(newBlocks);
+    };
+
+    const handleLanguageChange = (id, newLanguage) => {
+        const newBlocks = translationBlocks.map(block => 
+            block.id === id ? { ...block, language: newLanguage } : block
+        );
+        onBlocksChange(newBlocks);
+    };
+
     return (
         <div className='translation-blocks-container'>
             {translationBlocks.map((block, index) => (
@@ -32,6 +46,10 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange })
                         isDisable={true}
                         placeHolder={'Translation'}
                         onRemove={() => handleRemoveBlock(block.id)}
+                        text={block.text}
+                        onTextChange={(text) => handleTextChange(block.id, text)}
+                        language={block.language}
+                        onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
                     />
                 </React.Fragment>
             ))}
