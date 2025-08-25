@@ -1,10 +1,27 @@
 .translation-blocks-container {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  row-gap: 40px;
+  flex-direction: column;
+  row-gap: 10px;
+  position: relative;
 }
-.translation-blocks-container > .translation-block {
-  flex-basis: 30%;
+.translation-blocks-container > .translation-block-row > .translation-block {
+  flex-basis: 30.5%;
   margin: 0 10px;
+}
+.translation-block-row {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+.translation-blocks-container > #row-2{
+  justify-content: left;
+}
+.vertical-buttons-container{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+}
+.exchange-button.vertical {
+  align-self: center;
+  transform: rotate(90deg);
 }

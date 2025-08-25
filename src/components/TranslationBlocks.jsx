@@ -45,30 +45,81 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange })
         onBlocksChange(newBlocks);
     };
 
+    const handleVerticalSwap = (topIndex, bottomIndex) => {
+        const newBlocks = [...translationBlocks];
+        [newBlocks[topIndex], newBlocks[bottomIndex]] = [newBlocks[bottomIndex], newBlocks[topIndex]];
+        onBlocksChange(newBlocks);
+    };
+
+    const firstRow = translationBlocks.slice(0, 3);
+    const secondRow = translationBlocks.slice(3, 6);
+
     return (
         <div className='translation-blocks-container'>
-            {translationBlocks.map((block, index) => (
-                <React.Fragment key={block.id}>
-                    {index !== 0 && index !== 3 && (
-                        <button 
-                            className="exchange-button"
-                            onClick={() => handleSwapBlocks(index, index - 1)}
-                        >
-                            <FaExchangeAlt className="exchange-icon" />
-                        </button>
-                    )}
-                    <TranslationBlock
-                        id={block.id}
-                        isDisable={true}
-                        placeHolder={'Translation'}
-                        onRemove={() => handleRemoveBlock(block.id)}
-                        text={block.text}
-                        onTextChange={(text) => handleTextChange(block.id, text)}
-                        language={block.language}
-                        onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
-                    />
-                </React.Fragment>
-            ))}
+            <div className="translation-block-row">
+                {firstRow.map((block, index) => (
+                    <React.Fragment key={block.id}>
+                        {index !== 0 && (
+                            <button 
+                                className="exchange-button horizontal"
+                                onClick={() => handleSwapBlocks(index, index - 1)}
+                            >
+                                <FaExchangeAlt className="exchange-icon" />
+                            </button>
+                        )}
+                        <TranslationBlock
+                            id={block.id}
+                            isDisable={true}
+                            placeHolder={'Translation'}
+                            onRemove={() => handleRemoveBlock(block.id)}
+                            text={block.text}
+                            onTextChange={(text) => handleTextChange(block.id, text)}
+                            language={block.language}
+                            onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
+                        />
+                    </React.Fragment>
+                ))}
+            </div>
+
+            {secondRow.length > 0 && (
+                <>
+                    <div className="translation-block-row vertical-buttons-container">
+                        {secondRow.map((_, index) => (
+                            <button 
+                                key={`vertical-${index}`}
+                                className="exchange-button vertical"
+                                onClick={() => handleVerticalSwap(index, index + 3)}
+                            >
+                                <FaExchangeAlt className="exchange-icon" />
+                            </button>
+                        ))}
+                    </div>
+                    <div className="translation-block-row" id='row-2'>
+                        {secondRow.map((block, index) => (
+                            <React.Fragment key={block.id}>
+                                {index !== 0 && (
+                                    <button 
+                                        className="exchange-button horizontal"
+                                        onClick={() => handleSwapBlocks(index + 3, index + 2)}
+                                    >
+                                        <FaExchangeAlt className="exchange-icon" />
+                                    </button>
+                                )}
+                                <TranslationBlock
+                                    id={block.id}
+                                    isDisable={true}
+                                    placeHolder={'Translation'}
+                                    onRemove={() => handleRemoveBlock(block.id)}
+                                    text={block.text}
+                                    onTextChange={(text) => handleTextChange(block.id, text)}
+                                    language={block.language}
+                                    onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
+                                />
+                            </React.Fragment>
+                        ))}
+                    </div>
+                </>
+            )}
         </div>
     );
 }

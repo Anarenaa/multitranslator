@@ -7,8 +7,7 @@
   margin: 0 auto;
 }
 .exchange-button{
-  width: 20px;
-  margin: 0 auto;
+  padding: 3px;
 }
 .vertical-icon{
   transform: rotate(90deg);
@@ -16,11 +15,11 @@
 #main-block{
   margin-top: 20px;
   margin: auto;
+  width: 400px;
 }
 .add-block-button{
   position: absolute;
   right: 0;
   bottom: 0;
   margin: 20px;
-  background-color: transparent;
 }
