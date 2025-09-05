@@ -43,11 +43,12 @@ function App() {
     }
   };
 
+  const idCounter = useRef(1); //let i = 1; - does not work because of render
   const handleAddBlock = () => {
     setBlocks([
       ...blocks,
       {
-        id: `block-${blocks.length + 1}`,
+        id: `block-${idCounter.current++}`, //increase id by 1
         text: mainText,
         language: mainLanguage
       }
