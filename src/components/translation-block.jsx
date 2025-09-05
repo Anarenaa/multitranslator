@@ -1,4 +1,5 @@
-import { FaTimes, FaCopy, FaVolumeUp} from 'react-icons/fa'
+import { FaTimes, FaCopy, FaVolumeUp } from 'react-icons/fa';
+import countries from '../../data/countries.js'
 import './TranslationBlock.css'
 
 
@@ -10,7 +11,7 @@ export default function TranslationBlock({
     text,
     onTextChange,
     language,
-    onLanguageChange 
+    onLanguageChange
 }) {
     return (
         <div className='translation-block' id={id}>
@@ -18,13 +19,13 @@ export default function TranslationBlock({
                 <button className='close-button' onClick={() => onRemove && onRemove(id)}><FaTimes className='close-icon'/></button>
             }
             <select 
-                value={language || 'en'} 
+                value={language || 'en-GB'} 
                 onChange={(e) => onLanguageChange && onLanguageChange(e.target.value)}
             >
-                <option value="en">English</option>
-                <option value="es">Spanish</option>
-                <option value="fr">French</option>
-                <option value="de">German</option>
+                {Object.entries(countries).map(([code, name]) => (
+                        <option key={code} value={code}>{name}</option>
+                    ))
+                }
             </select>
 
             <textarea 

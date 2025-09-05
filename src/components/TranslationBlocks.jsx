@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from 'react'
-import { FaExchangeAlt } from 'react-icons/fa'
+import { FaExchangeAlt } from 'react-icons/fa';
+import { translateText } from '../services/translationService.js';
 import TranslationBlock from './translation-block.jsx'
 import './TranslationBlocks.css'
 
-export default function TranslationBlocks({ translationBlocks, onBlocksChange }) {
+export default function TranslationBlocks({ translationBlocks, onBlocksChange, mainText, mainLanguage }) {
     const hasSwapped = useRef(false);
 
     useEffect(() => {
@@ -31,17 +32,21 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange })
         onBlocksChange(newBlocks);
     }
 
-    const handleTextChange = (id, newText) => {
-        const newBlocks = translationBlocks.map(block => 
-            block.id === id ? { ...block, text: newText } : block
-        );
-        onBlocksChange(newBlocks);
-    };
-
-    const handleLanguageChange = (id, newLanguage) => {
-        const newBlocks = translationBlocks.map(block => 
+    const handleLanguageChange = async (id, newLanguage) => {
+        // Update the block's language first
+        let newBlocks = translationBlocks.map(block => 
             block.id === id ? { ...block, language: newLanguage } : block
         );
+
+        // If no source text, just update language and return
+        if (!mainText || !mainText.trim()) {
+            onBlocksChange(newBlocks);
+            return;
+        }
+
+        // Re-translate only the changed block using mainText/mainLanguage as source
+        const translatedText = await translateText(mainText, mainLanguage, newLanguage);
+        newBlocks = newBlocks.map(b => b.id === id ? { ...b, text: translatedText } : b);
         onBlocksChange(newBlocks);
     };
 
@@ -73,7 +78,7 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange })
                             placeHolder={'Translation'}
                             onRemove={() => handleRemoveBlock(block.id)}
                             text={block.text}
-                            onTextChange={(text) => handleTextChange(block.id, text)}
+                            onTextChange={undefined}
                             language={block.language}
                             onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
                         />
@@ -111,7 +116,7 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange })
                                     placeHolder={'Translation'}
                                     onRemove={() => handleRemoveBlock(block.id)}
                                     text={block.text}
-                                    onTextChange={(text) => handleTextChange(block.id, text)}
+                                    onTextChange={undefined}
                                     language={block.language}
                                     onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
                                 />
