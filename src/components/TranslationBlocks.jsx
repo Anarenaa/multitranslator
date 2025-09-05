@@ -56,75 +56,70 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange, m
         onBlocksChange(newBlocks);
     };
 
-    const firstRow = translationBlocks.slice(0, 3);
-    const secondRow = translationBlocks.slice(3, 6);
+
+    const ROW_SIZE = 3; //opportunity to change the size
+
+    function chunkArray(array, size) {
+        const result = [];
+        for (let i = 0; i < array.length; i += size) {
+            result.push(array.slice(i, i + size));
+        }
+        return result;
+    }
+    const rows = chunkArray(translationBlocks, ROW_SIZE);
 
     return (
-        <div className='translation-blocks-container'>
-            <div className="translation-block-row">
-                {firstRow.map((block, index) => (
-                    <React.Fragment key={block.id}>
-                        {index !== 0 && (
-                            <button 
-                                className="exchange-button horizontal"
-                                onClick={() => handleSwapBlocks(index, index - 1)}
-                            >
-                                <FaExchangeAlt className="exchange-icon" />
-                            </button>
-                        )}
-                        <TranslationBlock
-                            id={block.id}
-                            isDisable={true}
-                            placeHolder={'Translation'}
-                            onRemove={() => handleRemoveBlock(block.id)}
-                            text={block.text}
-                            onTextChange={undefined}
-                            language={block.language}
-                            onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
-                        />
-                    </React.Fragment>
-                ))}
-            </div>
-
-            {secondRow.length > 0 && (
+        <div className="translation-blocks-container">
+            {rows.map((row, rowIndex) => (
                 <>
-                    <div className="translation-block-row vertical-buttons-container">
-                        {secondRow.map((_, index) => (
-                            <button 
-                                key={`vertical-${index}`}
-                                className="exchange-button vertical"
-                                onClick={() => handleVerticalSwap(index, index + 3)}
-                            >
-                                <FaExchangeAlt className="exchange-icon" />
-                            </button>
-                        ))}
-                    </div>
-                    <div className="translation-block-row" id='row-2'>
-                        {secondRow.map((block, index) => (
-                            <React.Fragment key={block.id}>
-                                {index !== 0 && (
-                                    <button 
-                                        className="exchange-button horizontal"
-                                        onClick={() => handleSwapBlocks(index + 3, index + 2)}
-                                    >
-                                        <FaExchangeAlt className="exchange-icon" />
-                                    </button>
-                                )}
-                                <TranslationBlock
-                                    id={block.id}
-                                    isDisable={true}
-                                    placeHolder={'Translation'}
-                                    onRemove={() => handleRemoveBlock(block.id)}
-                                    text={block.text}
-                                    onTextChange={undefined}
-                                    language={block.language}
-                                    onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
+                    {/* Vertical buttons between rows */}
+                    {rowIndex > 0 && (
+                        <div key={`vertical-buttons-container-${rowIndex}`} 
+                            className="translation-block-row vertical-buttons-container"
+                            style={{ gridTemplateColumns: `repeat(${ROW_SIZE}, 1fr)` }}
+                        >
+                            {row.map((_, index) => (
+                                <FaExchangeAlt 
+                                    className="exchange-button vertical" 
+                                    onClick={() =>
+                                        handleVerticalSwap(index + (rowIndex - 1) * ROW_SIZE, index + rowIndex * ROW_SIZE)
+                                    }
                                 />
-                            </React.Fragment>
-                        ))}
+                            ))}
+                        </div>
+                    )}
+
+                    <div key={`translation-block-row-${rowIndex}`} 
+                        className="translation-block-row" 
+                        id={rowIndex === 0 ? 'row1' : undefined}
+                    >
+                        {row.map((block, index) => {
+                            const globalIndex = rowIndex * ROW_SIZE + index;
+
+                            return (
+                                <>
+                                {/* horizontal buttons where the first one in a row without a button */}
+                                    {index !== 0 && (
+                                            <FaExchangeAlt className="exchange-button" onClick={() => handleSwapBlocks(globalIndex, globalIndex - 1)}/>
+                                    )}
+
+                                    <TranslationBlock
+                                        key={block.id}
+                                        id={block.id}
+                                        isDisable={true}
+                                        placeHolder="Translation"
+                                        onRemove={() => handleRemoveBlock(block.id)}
+                                        text={block.text}
+                                        onTextChange={undefined}
+                                        language={block.language}
+                                        onLanguageChange={(lang) => handleLanguageChange(block.id, lang)}
+                                    />
+                                </>
+                            );
+                        })}
                     </div>
                 </>
-            )}
+            ))}
         </div>
     );
 }

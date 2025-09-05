@@ -91,15 +91,9 @@ function App() {
           language={mainLanguage}
           onLanguageChange={handleMainLanguageChange}
         />
+        <FaExchangeAlt className="exchange-button vertical main-vertical-button" onClick={handleVerticalExchange}/>
 
-        <button 
-          className="exchange-button"
-          onClick={handleVerticalExchange}
-        >
-            <FaExchangeAlt className="vertical-icon"/>
-        </button>
-
-        <TranslationBlocks 
+        <TranslationBlocks
           translationBlocks={blocks}
           onBlocksChange={handleBlocksChange}
           mainText={mainText}

@@ -5,17 +5,16 @@
   gap: 12px;
   max-width: 1200px;
   margin: 0 auto;
-}
-.exchange-button{
-  padding: 3px;
-}
-.vertical-icon{
-  transform: rotate(90deg);
+  
 }
 #main-block{
   margin-top: 20px;
   margin: auto;
   width: 400px;
+}
+.main-vertical-button{
+  display: inline-block;
+  margin: 0 auto;
 }
 .add-block-button{
   position: absolute;

@@ -4,3 +4,11 @@ body{
   font-size: 14px;
   font-family: Arial, sans-serif;
 }
+.exchange-button{
+  box-sizing: content-box;
+  cursor: pointer;
+  padding: 3px;
+}
+.exchange-button.vertical{
+  transform: rotate(270deg);
+}
