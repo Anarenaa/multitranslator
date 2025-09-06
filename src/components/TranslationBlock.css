@@ -52,3 +52,6 @@
   cursor: pointer;
   margin-right: 10px;
 }
+.copied{
+  color: #60aaff;
+}

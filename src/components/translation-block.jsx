@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FaTimes, FaCopy, FaVolumeUp } from 'react-icons/fa';
 import countries from '../../data/countries.js'
 import './TranslationBlock.css'
@@ -13,6 +14,15 @@ export default function TranslationBlock({
     language,
     onLanguageChange
 }) {
+
+    const [copied, setCopied] = useState(false);
+    
+    function copyToClipboard() {
+        navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 500);
+    }
+
     return (
         <div className='translation-block' id={id}>
             {(id!='default-block' && id!='main-block') && 
@@ -36,7 +46,7 @@ export default function TranslationBlock({
             />
             <div className="controls">
                 <FaVolumeUp className='icon'/>
-                <FaCopy className='icon'/>
+                <FaCopy className={copied ? "copy-icon icon copied" : "copy-icon icon"} onClick={copyToClipboard}/>
             </div>
         </div>
     )
