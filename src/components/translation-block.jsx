@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FaTimes, FaCopy, FaVolumeUp } from 'react-icons/fa';
+import { MdClose } from "react-icons/md";
 import countries from '../../data/countries.js'
 import './TranslationBlock.css'
 
@@ -25,12 +26,16 @@ export default function TranslationBlock({
 
     function handleSpeak() {
         if(!text.trim()) return;
-        
+
         speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = language || 'en-GB';
         speechSynthesis.speak(utterance);
     };
+
+    function handleClear() {
+        onTextChange('');
+    }
 
     return (
         <div className='translation-block' id={id}>
@@ -47,12 +52,19 @@ export default function TranslationBlock({
                 }
             </select>
 
-            <textarea 
-                value={text || ''}
-                onChange={(e) => onTextChange && onTextChange(e.target.value)}
-                placeholder={placeHolder} 
-                readOnly={isDisable}
-            />
+            <div className="textarea-container">
+                {id=='main-block' && text && <MdClose 
+                    className='clear-button icon'
+                    onClick={handleClear}/>
+                }
+                <textarea 
+                    value={text || ''}
+                    onChange={(e) => onTextChange && onTextChange(e.target.value)}
+                    placeholder={placeHolder} 
+                    readOnly={isDisable}
+                />
+            </div>
+            
             <div className="controls">
                 <FaVolumeUp 
                     className='sound-icon icon' 

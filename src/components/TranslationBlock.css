@@ -5,8 +5,6 @@
 
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
 
   border-radius: 8px;
   border: 1px solid #ccc;
@@ -42,15 +40,23 @@
     background-color: transparent;
 }
 
+.textarea-container{
+  position: relative;
+}
+.clear-button{
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 10px;
+}
 .controls{
-  width: 100%;
+  display: flex;
+  gap: 10px;
   padding: 8px 10px;
-  float: left;
   border-top: 1px solid #ccc;
 }
 .icon{
   cursor: pointer;
-  margin-right: 10px;
 }
 .copied{
   color: #60aaff;
