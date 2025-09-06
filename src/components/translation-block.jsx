@@ -23,6 +23,15 @@ export default function TranslationBlock({
         setTimeout(() => setCopied(false), 500);
     }
 
+    function handleSpeak() {
+        if(!text.trim()) return;
+        
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = language || 'en-GB';
+        speechSynthesis.speak(utterance);
+    };
+
     return (
         <div className='translation-block' id={id}>
             {(id!='default-block' && id!='main-block') && 
@@ -45,7 +54,10 @@ export default function TranslationBlock({
                 readOnly={isDisable}
             />
             <div className="controls">
-                <FaVolumeUp className='icon'/>
+                <FaVolumeUp 
+                    className='sound-icon icon' 
+                    onClick={handleSpeak}
+                />
                 <FaCopy className={copied ? "copy-icon icon copied" : "copy-icon icon"} onClick={copyToClipboard}/>
             </div>
         </div>
