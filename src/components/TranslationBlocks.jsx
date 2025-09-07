@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { FaExchangeAlt } from 'react-icons/fa';
 import { translateText } from '../services/translationService.js';
 import TranslationBlock from './translation-block.jsx'
@@ -57,7 +57,11 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange, m
     };
 
 
-    const ROW_SIZE = 3; //opportunity to change the size
+    const ROW_SIZE = window.innerWidth < 641 
+                    ? 1 
+                    : innerWidth < 1024
+                    ? 2
+                    : 3;
 
     function chunkArray(array, size) {
         const result = [];

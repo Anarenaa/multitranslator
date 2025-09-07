@@ -21,3 +21,15 @@
   display: grid;
   place-items: center;
 }
+
+@media (max-width: 1024px) {
+.translation-blocks-container > .translation-block-row > .translation-block {
+    flex-basis: 47%;
+  }
+}
+@media (max-width: 641px) {
+  .translation-blocks-container > .translation-block-row > .translation-block {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}

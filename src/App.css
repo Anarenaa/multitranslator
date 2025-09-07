@@ -22,3 +22,15 @@
   bottom: 0;
   margin: 20px;
 }
+
+@media (max-width: 641px) {
+  .app-container {
+    gap: 20px;
+  }
+  #main-block{
+    width: 100%;
+  }
+  .main-vertical-button{
+    scale: 1.1;
+  }
+}
