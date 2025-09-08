@@ -17,13 +17,29 @@
   margin: 0 auto;
 }
 .add-block-button{
-  position: absolute;
+  position: fixed;
   right: 0;
   bottom: 0;
-  margin: 20px;
+  margin: 30px;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #85beffb2;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
 @media (max-width: 641px) {
+  .add-block-button{
+    position: static;
+    margin: 20px auto;
+    font-size: 20px;
+  }
   .app-container {
     gap: 20px;
   }

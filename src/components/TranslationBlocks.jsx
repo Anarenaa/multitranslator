@@ -8,7 +8,7 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange, m
     const hasSwapped = useRef(false);
 
     useEffect(() => {
-        if (translationBlocks.length === 3 && !hasSwapped.current) {
+        if (window.innerWidth >=1024 && translationBlocks.length === 3 && !hasSwapped.current) {
             const defaultBlockIndex = translationBlocks.findIndex(b => b.id === 'default-block');
             if (defaultBlockIndex !== 1) {
                 const newBlocks = [...translationBlocks];
@@ -59,7 +59,7 @@ export default function TranslationBlocks({ translationBlocks, onBlocksChange, m
 
     const ROW_SIZE = window.innerWidth < 641 
                     ? 1 
-                    : innerWidth < 1024
+                    : window.innerWidth < 1024
                     ? 2
                     : 3;
 

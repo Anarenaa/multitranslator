@@ -28,7 +28,7 @@ function App() {
   const handleVerticalExchange = async () => {
     if (blocks.length > 0) {
       const newBlocks = [...blocks];
-      const centerIndex = blocks.length >= 3 ? 1 : 0;
+      const centerIndex = blocks.length >= 3 && window.innerWidth >=1024 ? 1 : 0;
       
       // Swap with center block if 3 or more elements, otherwise with first block
       const targetBlock = newBlocks[centerIndex];
