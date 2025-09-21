@@ -1,25 +1,27 @@
-import { useState, useRef } from 'react'
-import TranslationBlock from './components/translation-block.jsx'
-import TranslationBlocks from './components/TranslationBlocks.jsx'
+import { useState, useRef } from "react";
+import TranslationBlock from "./components/TranslationBlock";
+import TranslationBlocks from "./components/TranslationBlocks";
 import { FaExchangeAlt, FaPlus } from "react-icons/fa";
-import { translateText } from './services/translationService.js';
+import { translateText } from "./services/translationService.js";
 
-import './App.css'
+import "./App.css";
 
 function App() {
   const requestIdRef = useRef(0); //prevent leftovers
-  const [mainText, setMainText] = useState('');
-  const [mainLanguage, setMainLanguage] = useState('en-GB');
+  const [mainText, setMainText] = useState("");
+  const [mainLanguage, setMainLanguage] = useState("en-GB");
   const [blocks, setBlocks] = useState([
-    { 
-      id: 'default-block',
-      text: '',
-      language: 'uk-UA'
-    }
+    {
+      id: "default-block",
+      text: "",
+      language: "uk-UA",
+    },
   ]);
 
   const translateAllTargets = async (text, sourceLang, targetBlocks) => {
-    const promises = targetBlocks.map(b => translateText(text, sourceLang, b.language));
+    const promises = targetBlocks.map((b) =>
+      translateText(text, sourceLang, b.language)
+    );
     const translated = await Promise.all(promises);
     return targetBlocks.map((b, i) => ({ ...b, text: translated[i++] }));
   };
@@ -28,14 +30,15 @@ function App() {
   const handleVerticalExchange = async () => {
     if (blocks.length > 0) {
       const newBlocks = [...blocks];
-      const centerIndex = blocks.length >= 3 && window.innerWidth >=1024 ? 1 : 0;
-      
+      const centerIndex =
+        blocks.length >= 3 && window.innerWidth >= 1024 ? 1 : 0;
+
       // Swap with center block if 3 or more elements, otherwise with first block
       const targetBlock = newBlocks[centerIndex];
-      newBlocks[centerIndex] = { 
-        ...newBlocks[centerIndex], 
-        text: mainText, 
-        language: mainLanguage 
+      newBlocks[centerIndex] = {
+        ...newBlocks[centerIndex],
+        text: mainText,
+        language: mainLanguage,
       };
       setMainText(targetBlock.text);
       setMainLanguage(targetBlock.language);
@@ -50,8 +53,8 @@ function App() {
       {
         id: `block-${idCounter.current++}`, //increase id by 1
         text: mainText,
-        language: mainLanguage
-      }
+        language: mainLanguage,
+      },
     ]);
   };
 
@@ -63,7 +66,7 @@ function App() {
     setMainText(text);
     if (!text.trim()) {
       requestIdRef.current += 1;
-      setBlocks(blocks.map(b => ({ ...b, text: '' })));// clear targets
+      setBlocks(blocks.map((b) => ({ ...b, text: "" }))); // clear targets
       return;
     }
     const myRequestId = ++requestIdRef.current;
@@ -75,24 +78,27 @@ function App() {
 
   const handleMainLanguageChange = async (lang) => {
     setMainLanguage(lang);
-    setMainText('');
+    setMainText("");
     requestIdRef.current += 1;
-    setBlocks(prev => prev.map(b => ({ ...b, text: '' })));
+    setBlocks((prev) => prev.map((b) => ({ ...b, text: "" })));
   };
 
   return (
     <>
       <div className="app-container">
-        <TranslationBlock  
-          id='main-block' 
-          isDisable={false} 
-          placeHolder={'Enter some text'}
+        <TranslationBlock
+          id="main-block"
+          isDisable={false}
+          placeHolder={"Enter some text"}
           text={mainText}
           onTextChange={handleMainTextChange}
           language={mainLanguage}
           onLanguageChange={handleMainLanguageChange}
         />
-        <FaExchangeAlt className="exchange-button vertical main-vertical-button" onClick={handleVerticalExchange}/>
+        <FaExchangeAlt
+          className="exchange-button vertical main-vertical-button"
+          onClick={handleVerticalExchange}
+        />
 
         <TranslationBlocks
           translationBlocks={blocks}
@@ -101,17 +107,14 @@ function App() {
           mainLanguage={mainLanguage}
         />
 
-        { blocks.length < 6 && 
-          <button 
-            className="add-block-button"
-            onClick={handleAddBlock}
-          >
-            <FaPlus className="add-block-icon"/>
+        {blocks.length < 6 && (
+          <button className="add-block-button" onClick={handleAddBlock}>
+            <FaPlus className="add-block-icon" />
           </button>
-        }
+        )}
       </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
